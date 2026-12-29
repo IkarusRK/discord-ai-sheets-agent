@@ -1,0 +1,23 @@
+services:
+  sheets-agent-bot:
+    build: .
+    container_name: discord-ai-sheets-agent
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+  # Opcional: suba com `docker compose --profile ollama up` para rodar LLM 100% local
+  ollama:
+    image: ollama/ollama:latest
+    container_name: sheets-agent-ollama
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+
+volumes:
+  ollama_models:
